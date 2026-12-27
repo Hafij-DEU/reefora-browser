@@ -1,0 +1,110 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-3.0-only
+#
+# Starts Reefora Browser, and next to it the helper that keeps memory the browser
+# does not use compressed. The browser takes the place of this shell, so PID,
+# signals and exit status are its own.
+
+lib=${ASTRA_LIB:-/usr/lib/astra-browser}
+default=${XDG_CONFIG_HOME:-$HOME/.config}/astra-browser
+
+if [ ! -x "$lib/astra-browser" ]; then
+  echo "astra-browser: $lib/astra-browser is missing" >&2
+  exit 127
+fi
+
+# Used for shortcuts and for "make default browser".
+case $0 in
+  /*) CHROME_WRAPPER=$0 ;;
+  *) CHROME_WRAPPER=$(CDPATH= cd "$(dirname -- "$0")" 2>/dev/null && pwd)/${0##*/} ;;
+esac
+export CHROME_WRAPPER
+export CHROME_DESKTOP=astra-browser.desktop
+export CHROME_VERSION_EXTRA="Reefora"
+# The browser itself is in English, whatever the language of the system.
+export LANGUAGE=en_US
+case ${LC_ALL:-${LC_MESSAGES:-${LANG:-C}}} in C | POSIX) export LC_MESSAGES=en_US.UTF-8 ;; esac
+
+profile=${ASTRA_PROFILE:-$default}
+
+# Which container? A window asks, unless Reefora is open already, something else
+# is opened, or the user has turned that off.
+ask=yes
+for arg in "$@"; do
+  case $arg in --app=* | --app-id=* | --headless* | --version | --help | --incognito | *://*) ask=no ;; esac
+done
+if [ "$ask" = yes ] && [ -f "$profile/astra-container-list.json" ] &&
+  ! kill -0 "$(readlink "$profile/SingletonLock" 2>/dev/null | sed 's/.*-//')" 2>/dev/null; then
+  pick=$("$lib/astra-profiles" "$profile/astra-container-list.json" 2>/dev/null)
+  case $? in 1) [ -n "$pick" ] || exit 0 ;; esac
+  case $pick in "" | none | *[!0-9A-Za-z-]*) ;; *) set -- "$@" "chrome-extension://iplihfgjokgfigjalagdboabmgjhbbfj/open.html#pick=$pick" ;; esac
+fi
+
+# Settings that Reefora starts with, once. Not while the browser is running,
+# because it would write its own over them.
+lock=$(readlink "$profile/SingletonLock" 2>/dev/null)
+if [ -z "$lock" ] || ! kill -0 "${lock##*-}" 2>/dev/null; then
+  if [ ! -e "$profile/astra-setup-1" ]; then
+    mkdir -p "$profile" && chmod 700 "$profile" &&
+      "$lib/astra-notify" setup "$profile" 2>/dev/null && : >"$profile/astra-setup-1"
+  fi
+  if [ ! -e "$profile/astra-setup-2" ]; then
+    "$lib/astra-notify" show-bookmarks "$profile" 2>/dev/null && : >"$profile/astra-setup-2"
+  fi
+  # English in every profile, and the container that new tabs start with.
+  "$lib/astra-notify" start "$profile" 2>/dev/null
+  if [ ! -e "$profile/astra-setup-3" ]; then
+    "$lib/astra-notify" sleep-tabs "$profile" 2>/dev/null && : >"$profile/astra-setup-3"
+  fi
+fi
+
+# Lets the built-in extension talk to its helper. Only for this browser.
+hosts=$profile/NativeMessagingHosts
+if [ ! -e "$hosts/io.github.astrabrowser.notify.json" ]; then
+  mkdir -p "$hosts" && chmod 700 "$profile" &&
+    ln -sf "$lib/native-messaging.json" "$hosts/io.github.astrabrowser.notify.json"
+fi
+
+[ -n "${ASTRA_NO_MEMORY_SAVER:-}" ] || [ ! -x "$lib/astra-memory" ] ||
+  ASTRA_TIDY=$profile "$lib/astra-memory" "$$" </dev/null >/dev/null 2>&1 &
+
+# Lets Reefora PDF and Reefora Fetch, when they are installed, talk to their
+# programs on this computer.
+native_host() { # NAME PROGRAM EXTENSION_ID
+  [ -x "$2" ] || return 0
+  printf '{"name": "%s", "description": "%s", "path": "%s", "type": "stdio", "allowed_origins": ["chrome-extension://%s/"]}\n' \
+    "$1" "$1" "$2" "$3" >"$hosts/$1.json"
+}
+mkdir -p "$hosts"
+inkwell="$HOME/Documents/Inkwell PDF Browser Extension/native-host/inkwell-host.py"
+# A copy, because the file in the folder need not be executable.
+[ ! -f "$inkwell" ] || cmp -s "$inkwell" "$profile/inkwell-host.py" || install -m 700 "$inkwell" "$profile/inkwell-host.py"
+native_host com.hafij.inkwell "$profile/inkwell-host.py" obnjolopihoilnemnlcekpnbokjfcmdb
+native_host io.github.draco "${ASTRA_DRACO_HOST:-/usr/lib/draco/native_host/draco_host.py}" majhnibnfcmhjemhkkddkojdbpedmmep
+
+# Links from other programs that belong in a container: a page of the built-in
+# extension opens them there.
+if [ -e "$profile/astra-links" ]; then
+  wrap=yes
+  for arg; do
+    case $arg in --app=* | --app-id=* | --headless* | --incognito) wrap=no ;; esac
+  done
+  count=$#
+  while [ "$count" -gt 0 ]; do
+    arg=$1
+    shift
+    count=$((count - 1))
+    case $wrap:$arg in yes:http://* | yes:https://*) arg="chrome-extension://iplihfgjokgfigjalagdboabmgjhbbfj/open.html#$arg" ;; esac
+    set -- "$@" "$arg"
+  done
+fi
+
+# "Low memory mode" of the start page. The helper makes and removes the file.
+export ASTRA_LOW_MEMORY_FILE="$profile/astra-low-memory"
+export ASTRA_LOW_MEMORY=
+if [ -e "$ASTRA_LOW_MEMORY_FILE" ]; then
+  ASTRA_LOW_MEMORY=1
+  set -- --enable-low-end-device-mode "$@"
+fi
+
+exec "$lib/astra-browser" --class=astra-browser "--user-data-dir=$profile" "$@"

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width">
+    <title>What’s new</title>
+    <link rel="icon" href="icons/32.png">
+    <link rel="stylesheet" href="whatsnew.css">
+    <script type="module" src="whatsnew.js"></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <img src="icons/astra.svg" alt="" width="56" height="56">
+        <div>
+          <h1>What’s new in Reefora Browser</h1>
+          <p id="version"></p>
+        </div>
+      </header>
+      <div id="releases"></div>
+    </main>
+    <template id="release-template">
+      <details>
+        <summary><h2></h2><time></time></summary>
+        <ul></ul>
+      </details>
+    </template>
+    <template id="change-template">
+      <li><span class="kind"></span><span class="text"></span><span class="new-tag">NEW</span></li>
+    </template>
+  </body>
+</html>

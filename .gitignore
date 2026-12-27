@@ -1,0 +1,19 @@
+/dist/
+/work/
+/screenshots/
+__pycache__/
+*.pyc
+*.deb
+*.part
+*.log
+.directory
+.Trash-*
+target/
+# Private keys that sign the extensions
+*.pem
+.serena/
+.moz_log
+# Earlier browsers, not used any more
+/astra-lite/
+/patches/
+/brand-ideas/

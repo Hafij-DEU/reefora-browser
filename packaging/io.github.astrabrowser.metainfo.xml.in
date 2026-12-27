@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.astrabrowser</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-only AND BSD-3-Clause</project_license>
+  <name>Reefora Browser</name>
+  <summary>Fast web browser that uses less memory</summary>
+  <description>
+    <p>
+      Reefora Browser is a desktop web browser for Linux, based on Helium and
+      Chromium. It compresses memory that is not in use, and blocks ads and
+      trackers with uBlock Origin.
+    </p>
+    <ul>
+      <li>A Shields panel to control blocking for every website</li>
+      <li>Websites as apps, in a window of their own</li>
+      <li>Notifications of websites you pick, also while the browser is closed</li>
+      <li>Dark pages, picture-in-picture, and videos that continue where you left them</li>
+    </ul>
+    <p>
+      Reefora Browser is not made by or affiliated with the makers of Helium,
+      uBlock Origin or Chromium.
+    </p>
+  </description>
+  <developer id="io.github.astrabrowser">
+    <name>Reefora Browser project</name>
+  </developer>
+  @HOMEPAGE@
+  <launchable type="desktop-id">astra-browser.desktop</launchable>
+  <icon type="stock">astra-browser</icon>
+  <categories>
+    <category>Network</category>
+    <category>WebBrowser</category>
+  </categories>
+  <provides>
+    <binary>astra-browser</binary>
+  </provides>
+  <content_rating type="oars-1.1"/>
+@RELEASES@
+</component>

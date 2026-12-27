@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>New Tab</title>
+    <meta name="viewport" content="width=device-width">
+    <link rel="stylesheet" href="newtab.css">
+    <script src="defaults.js"></script>
+  <script src="newtab.js" type="module"></script>
+  </head>
+  <body>
+    <main>
+      <form id="search" role="search">
+        <button type="button" id="engine" aria-haspopup="menu" aria-expanded="false"><img class="badge" alt=""><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5"/></svg></button>
+        <input id="query" type="text" placeholder="Search the web" aria-label="Search the web" autocomplete="off" spellcheck="false">
+        <button id="go" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg></button>
+        <div id="engines" role="menu" aria-label="Search with" hidden></div>
+      </form>
+      <section id="sites" class="tiles" aria-label="Your sites"></section>
+      <section id="often" hidden>
+        <h2>Suggestions</h2>
+        <div id="suggestions" class="tiles"></div>
+      </section>
+    </main>
+    <div id="private">
+      <button id="privateTab" title="Leaves no history. Its sign-ins are deleted."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11h18M6 11l2-6h8l2 6"/><circle cx="7.500" cy="16" r="2.500"/><circle cx="16.500" cy="16" r="2.500"/><path d="M10 16h4"/></svg>Private tab</button>
+      <button id="privateWindow" title="Ctrl+Shift+N">Private window</button>
+    </div>
+    <p id="privateNote" hidden><strong>Private tab.</strong> Close it, and its sign-ins are deleted. <button type="button" id="privateHistory">Its visits stay in the history. Change this</button></p>
+    <button id="container" aria-haspopup="menu" aria-expanded="false" title="Container: where new tabs open"><span id="containerDot"></span><span id="containerName">No container</span></button>
+    <div id="containerMenu" role="menu" aria-label="Containers" hidden></div>
+    <button id="notifications" aria-label="Website notifications" title="Website notifications"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 17V11a6 6 0 0 1 12 0v6l1.5 1.5h-15zM10 21h4"/></svg></button>
+    <button id="customize" aria-label="Customize this page" title="Customize this page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></button>
+
+    <dialog id="editor" aria-labelledby="editorTitle">
+      <form method="dialog">
+        <h2 id="editorTitle">Add a site</h2>
+        <label>Address <input id="siteUrl" type="text" placeholder="example.com" autocomplete="off" spellcheck="false"></label>
+        <label>Name <input id="siteName" type="text" autocomplete="off"></label>
+        <p id="siteError" role="alert"></p>
+        <div class="buttons"><button value="cancel" formnovalidate>Cancel</button><button value="save" class="primary">Save</button></div>
+      </form>
+    </dialog>
+
+    <dialog id="containers" aria-labelledby="containersTitle">
+      <form method="dialog">
+        <h2 id="containersTitle">Containers</h2>
+        <p class="about">Each container keeps its own sign-ins. Its colour is on the tab.</p>
+        <label>Reefora starts with <select id="cStart"></select></label>
+        <label>Links from other apps <select id="cLinks"></select></label>
+        <p id="containersNote" role="status"></p>
+        <button type="button" id="containersEdit" class="link">Names, colours and new containers</button>
+        <h2 class="second">Start and password</h2>
+        <label class="check"><input id="askStart" type="checkbox"> Ask which one to open when Reefora starts</label>
+        <div id="lockList"></div>
+        <div class="buttons"><button value="close" class="primary">Done</button></div>
+      </form>
+    </dialog>
+
+    <dialog id="lock" aria-labelledby="lockTitle">
+      <form id="lockForm">
+        <h2 id="lockTitle">PIN or password</h2>
+        <p class="about">After each start, the websites in this container stay locked until you enter it. Their visits are still in the history, and the files are not encrypted. If you forget it, nobody can show it to you.</p>
+        <label id="lockNowRow">Current one <input id="lockNow" type="password" autocomplete="off"></label>
+        <label>New one <input id="lockNew" type="password" autocomplete="off"></label>
+        <label>New one again <input id="lockAgain" type="password" autocomplete="off"></label>
+        <p id="lockError" role="alert"></p>
+        <div class="buttons"><button type="button" id="lockRemove">Remove it</button><button type="button" id="lockCancel">Cancel</button><button class="primary">Save</button></div>
+      </form>
+    </dialog>
+
+    <dialog id="settings" aria-labelledby="settingsTitle">
+      <form method="dialog">
+        <h2 id="settingsTitle">Customize this page</h2>
+        <div id="pictures" role="radiogroup" aria-label="Background"></div>
+        <label class="check"><input id="showOften" type="checkbox"> Suggest websites I visit often</label>
+        <label class="check"><input id="lowMemory" type="checkbox" aria-describedby="lowMemoryNote"> Low memory mode</label>
+        <p id="lowMemoryNote" class="note" role="status"></p>
+        <button type="button" id="barEngine" class="link">Search engine of the address bar</button>
+        <button type="button" id="passwords" class="link">Saved passwords</button>
+        <button type="button" id="welcome" class="link">Introduction to Reefora</button>
+        <div class="buttons"><button value="close" class="primary">Done</button></div>
+      </form>
+      <input id="ownPicture" type="file" accept="image/*" hidden>
+    </dialog>
+  </body>
+</html>

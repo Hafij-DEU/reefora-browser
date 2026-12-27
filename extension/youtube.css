@@ -1,0 +1,30 @@
+/* SPDX-License-Identifier: GPL-3.0-only */
+.reefora-fill-button {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+}
+.reefora-fill-button svg {
+  width: 24px !important;
+  height: 24px !important;
+}
+.reefora-fill-button[aria-pressed="true"] {
+  color: #a9b3ff;
+}
+html.reefora-fill ytd-watch-flexy #full-bleed-container,
+html.reefora-fill ytd-watch-flexy #player-full-bleed-container {
+  height: 100vh !important;
+  min-height: 0 !important;
+  max-height: none !important;
+}
+html.reefora-fill #page-manager.ytd-app {
+  margin-top: 0 !important;
+}
+html.reefora-fill #masthead-container.ytd-app {
+  transition: transform 0.15s;
+}
+/* YouTube's own bar comes back with the rest of the page. */
+html.reefora-fill:not(.reefora-scrolled) #masthead-container.ytd-app:not(:focus-within) {
+  transform: translateY(-100%);
+}

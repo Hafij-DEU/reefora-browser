@@ -1,0 +1,16 @@
+#!/bin/sh
+set -e
+
+case $1 in
+  configure | abort-upgrade | abort-deconfigure | abort-remove)
+    for name in x-www-browser gnome-www-browser; do
+      update-alternatives --install "/usr/bin/$name" "$name" \
+        /usr/bin/astra-browser 40
+    done
+    ;;
+esac
+
+if [ "$1" = configure ] && [ -f /etc/apparmor.d/astra-browser ] &&
+  aa-enabled --quiet 2>/dev/null; then
+  apparmor_parser -r -T -W /etc/apparmor.d/astra-browser || true
+fi

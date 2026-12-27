@@ -1,0 +1,39 @@
+.TH ASTRA\-BROWSER 1 "" "Reefora Browser" "User Commands"
+.SH NAME
+astra\-browser \- fast web browser that uses less memory
+.SH SYNOPSIS
+.B astra\-browser
+.RI [ options ]
+.RI [ URL ]
+.SH DESCRIPTION
+Starts Reefora Browser, or passes the URL to the browser that is already running.
+A small helper runs next to it and keeps memory that the browser does not use
+compressed. It needs cgroup v2 and compressed swap (zram).
+.SH OPTIONS
+.TP
+.B \-\-new\-window
+Open a new window.
+.TP
+.B \-\-incognito
+Open a new private window.
+.TP
+.BI \-\-app= URL
+Open the website in a window of its own.
+.SH ENVIRONMENT
+.TP
+.B ASTRA_NO_MEMORY_SAVER
+When set, start without the memory helper.
+.TP
+.B ASTRA_PROFILE
+Folder of the profile.
+.TP
+.B ASTRA_EXTENSIONS
+Folder with the MeshDrop, Inkwell PDF and Draco extensions. The default is
+~/Documents. Changes there are used at the next start.
+.SH FILES
+.TP
+.I ~/.config/astra-browser
+The profile.
+.TP
+.I ~/.config/astra-notify
+Websites that may notify while the browser is closed.

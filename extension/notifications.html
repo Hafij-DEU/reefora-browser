@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width">
+    <title>Notifications</title>
+    <link rel="icon" href="icons/32.png">
+    <link rel="stylesheet" href="whatsnew.css">
+    <link rel="stylesheet" href="notifications.css">
+    <script type="module" src="notifications.js"></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <img src="icons/astra.svg" alt="" width="56" height="56">
+        <div>
+          <h1>Website notifications</h1>
+          <p id="version">They arrive also when Reefora is closed. A small service does it, and starts with your computer.</p>
+        </div>
+      </header>
+      <form id="add">
+        <input id="address" type="text" placeholder="Website, like web.whatsapp.com" aria-label="Website" autocomplete="off" spellcheck="false" autofocus>
+        <button class="main">Add</button>
+      </form>
+      <p id="error" role="alert"></p>
+      <div id="quick" aria-label="Popular websites"></div>
+      <section id="calls">
+        <div>
+          <h2>WhatsApp calls while Reefora is closed</h2>
+          <p>WhatsApp does not send its calls to closed browsers. Reefora can keep a small WhatsApp without a window, so that calls and messages still arrive.</p>
+          <p id="calls-cost">It needs roughly 600 MB of memory while Reefora is closed, and you link it once more with your phone. It appears there as one more linked device.</p>
+          <p id="calls-state" role="status"></p>
+        </div>
+        <div id="calls-turn"></div>
+      </section>
+      <h2>Your websites</h2>
+      <ul id="list"></ul>
+      <p id="none">None yet. Add one above.</p>
+    </main>
+  </body>
+</html>

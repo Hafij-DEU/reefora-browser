@@ -1,0 +1,70 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: Reefora Browser
+Source: https://github.com/imputnet/helium-linux/releases/tag/@HELIUM@
+Comment:
+ Reefora Browser is a modified version of Helium @HELIUM@, which is based on
+ Chromium and includes uBlock Origin. It is not made, endorsed or supported by
+ their authors.
+ .
+ Changed in 2026: the name and icons, the panel and icons of the included
+ uBlock Origin, the settings of a new profile, and saving passwords is allowed
+ again (the patch disable-password-manager of Helium is undone, see
+ scripts/build.py). Added: the Reefora extension,
+ astra-memory, astra-notify and the start script.
+ .
+ Source code. The source of our changes and additions, with the scripts that
+ make this package out of the Helium release, is installed with it in
+ /usr/share/doc/astra-browser/astra-browser-@VERSION@-source.tar.xz
+ The source of Helium is at https://github.com/imputnet/helium and
+ https://github.com/imputnet/helium-linux (tag @HELIUM@), that of uBlock Origin
+ at https://github.com/gorhill/uBlock and https://github.com/imputnet/uBlock.
+ If an address stops working, ask the maintainer named in this package.
+ .
+ The icons of the search engines on the start page are trademarks of their
+ owners and only name them. That of Wikipedia is after the Papirus icon theme
+ (GPL-3).
+ .
+ The licences and notices of all other included code are shown in the browser
+ at chrome://credits.
+
+Files: *
+Copyright: 2025-2026 The Helium Authors
+           2014-present Raymond Hill (uBlock Origin)
+           2026 Reefora Browser contributors
+License: GPL-3
+
+Files: usr/lib/astra-browser/astra-browser
+Copyright: The Chromium Authors
+           2025-2026 The Helium Authors
+License: BSD-3-clause and GPL-3
+
+License: GPL-3
+ This program is free software: you can redistribute it and/or modify it under
+ the terms of the GNU General Public License, version 3, as published by the
+ Free Software Foundation. It comes without any warranty.
+ .
+ On Debian systems the full text is in /usr/share/common-licenses/GPL-3.
+
+License: BSD-3-clause
+ Redistribution and use in source and binary forms, with or without
+ modification, are permitted provided that the following conditions are met:
+ .
+ * Redistributions of source code must retain the above copyright notice, this
+   list of conditions and the following disclaimer.
+ * Redistributions in binary form must reproduce the above copyright notice,
+   this list of conditions and the following disclaimer in the documentation
+   and/or other materials provided with the distribution.
+ * Neither the name of Google LLC nor the names of its contributors may be used
+   to endorse or promote products derived from this software without specific
+   prior written permission.
+ .
+ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+ AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+ IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+ DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS BE LIABLE
+ FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+ DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+ SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+ CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+ OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.

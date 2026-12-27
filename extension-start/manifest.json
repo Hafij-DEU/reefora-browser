@@ -1,0 +1,43 @@
+{
+  "manifest_version": 3,
+  "name": "Reefora start page",
+  "version": "1.0.9",
+  "description": "The page of a new tab, and English on Google and YouTube.",
+  "icons": {
+    "16": "icons/16.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "chrome_url_overrides": {
+    "newtab": "newtab.html"
+  },
+  "permissions": [
+    "storage",
+    "unlimitedStorage",
+    "topSites",
+    "search",
+    "favicon",
+    "declarativeNetRequestWithHostAccess"
+  ],
+  "host_permissions": [
+    "*://*.google.com/*",
+    "*://*.google.com.tr/*",
+    "*://*.youtube.com/*",
+    "*://duckduckgo.com/*"
+  ],
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "english",
+        "enabled": true,
+        "path": "english.json"
+      }
+    ]
+  },
+  "background": {
+    "service_worker": "worker.js"
+  },
+  "optional_permissions": [
+    "history"
+  ]
+}

@@ -1,0 +1,370 @@
+{
+  "releases": [
+    {
+      "version": "2.8.2",
+      "date": "2026-12-27",
+      "changes": [
+        {
+          "type": "removed",
+          "text": "Reefora Drop, Reefora PDF and Reefora Fetch are no longer built in. Add them on the extensions page: turn on Developer mode, then Load unpacked."
+        }
+      ]
+    },
+    {
+      "version": "2.8.1",
+      "date": "2026-12-27",
+      "changes": [
+        {
+          "type": "new",
+          "text": "Space at the left of the tabs, to move or right-click the window."
+        }
+      ]
+    },
+    {
+      "version": "2.8.0",
+      "date": "2026-12-26",
+      "changes": [
+        {
+          "type": "new",
+          "text": "Your containers are your profiles. Each can open in a window of its own, with the tabs it had. Reefora asks at the start which one to open, and you can turn that off."
+        },
+        {
+          "type": "new",
+          "text": "A PIN or password for a container. After each start, its tabs stay locked until you enter it."
+        },
+        {
+          "type": "removed",
+          "text": "The separate profiles of version 2.7.0. Their files stay on your computer."
+        }
+      ]
+    },
+    {
+      "version": "2.7.0",
+      "date": "2026-12-25",
+      "changes": [
+        {
+          "type": "new",
+          "text": "Profiles: Reefora asks at the start which one to open. Each has its own tabs, history, sign-ins and colour, and opens where you left it."
+        },
+        {
+          "type": "new",
+          "text": "A PIN or password for a profile, if you want one. Set it in a new tab: container button, Settings."
+        },
+        {
+          "type": "new",
+          "text": "An introduction that shows what Reefora can do and sets it up. New users see it first. You find it in a new tab under Customize this page."
+        },
+        {
+          "type": "new",
+          "text": "Private tab and Private window, at the bottom left of a new tab. The sign-ins of a private tab are deleted, and its history too if you allow that when Reefora asks."
+        },
+        {
+          "type": "improved",
+          "text": "Switch containers with one click at the bottom of a new tab. The page itself changes at once, so what you open from it is in that container too."
+        },
+        {
+          "type": "improved",
+          "text": "The coloured outline of container tabs is thicker."
+        },
+        {
+          "type": "improved",
+          "text": "YouTube uses much less processor: the graphics chip now does the work for videos."
+        }
+      ]
+    },
+    {
+      "version": "2.6.0",
+      "date": "2026-12-25",
+      "changes": [
+        {
+          "type": "new",
+          "text": "Containers: use several accounts of one website side by side. Each container has its own colour on the tab. Click Containers in a new tab."
+        },
+        {
+          "type": "new",
+          "text": "Choose the container for new tabs, for this session or for every start, and the one for links from other apps."
+        },
+        {
+          "type": "new",
+          "text": "Websites open in their English version when they have one. Others can be translated in place. Right-click a page to switch to the original."
+        },
+        {
+          "type": "fixed",
+          "text": "Gmail and other Google pages opened in Turkish. They are in English now."
+        }
+      ]
+    },
+    {
+      "version": "2.5.1",
+      "date": "2026-12-25",
+      "changes": [
+        {
+          "type": "new",
+          "text": "Low memory mode: uses about 10% less memory, and pages appear a little slower. Turn it on in a new tab, under Customize this page."
+        },
+        {
+          "type": "improved",
+          "text": "Tabs that you have not used for a while go to sleep and free their memory. Click one to wake it. You can change this in Settings, Performance."
+        }
+      ]
+    },
+    {
+      "version": "2.5.0",
+      "date": "2026-12-24",
+      "changes": [
+        {
+          "type": "new",
+          "text": "Picture-in-picture button: move the mouse over a video and click the small button at its top. Alt+P still works."
+        },
+        {
+          "type": "new",
+          "text": "YouTube can fill the whole browser window. Click the new button next to full screen: tabs and taskbar stay, and scrolling shows the rest of the page. Esc or the same button goes back."
+        },
+        {
+          "type": "new",
+          "text": "The bookmarks bar is now shown under the address bar. Ctrl+Shift+B hides it."
+        },
+        {
+          "type": "new",
+          "text": "Save this website: right-click a page, or open the Shields panel, and choose the bookmarks bar, the start page or both."
+        }
+      ]
+    },
+    {
+      "version": "2.4.1",
+      "date": "2026-12-24",
+      "changes": [
+        {
+          "type": "improved",
+          "text": "The colourful star is back as the icon, now with coral growing at its base. It is much easier to see than the thin coral before."
+        }
+      ]
+    },
+    {
+      "version": "2.4.0",
+      "date": "2026-12-24",
+      "changes": [
+        {
+          "type": "new",
+          "text": "Astra Browser is now called Reefora Browser. Your tabs, passwords, website sign-ins and settings stay as they are."
+        },
+        {
+          "type": "new",
+          "text": "New icon: a violet coral that holds a star, with bubbles above it."
+        }
+      ]
+    },
+    {
+      "version": "2.3.1",
+      "date": "2026-12-24",
+      "changes": [
+        {
+          "type": "new",
+          "text": "Astra has a new icon: a folded star in eight colours, with a shape of its own instead of a filled square."
+        },
+        {
+          "type": "improved",
+          "text": "The search engines on the start page show their real icons."
+        },
+        {
+          "type": "fixed",
+          "text": "The Notifications page now names the real memory use of WhatsApp calls while Astra is closed: roughly 600 MB with many chats."
+        }
+      ]
+    },
+    {
+      "version": "2.3.0",
+      "date": "2026-12-23",
+      "changes": [
+        {
+          "type": "new",
+          "text": "WhatsApp calls while Astra is closed: turn it on once on the Notifications page (the bell on the start page) and link your phone. A small WhatsApp without a window then lets you know."
+        },
+        {
+          "type": "improved",
+          "text": "That small WhatsApp only runs while WhatsApp is not open in Astra, so nothing shows twice."
+        },
+        {
+          "type": "fixed",
+          "text": "After a restart of Astra, a website could be taken for open, and its notifications stayed away."
+        }
+      ]
+    },
+    {
+      "version": "2.2.0",
+      "date": "2026-12-23",
+      "changes": [
+        {
+          "type": "new",
+          "text": "Astra can save your passwords and fill them in. They stay on this computer."
+        },
+        {
+          "type": "new",
+          "text": "A new start page with a large search box, your own sites, suggestions and backgrounds. You can use your own picture too."
+        },
+        {
+          "type": "new",
+          "text": "Choose the search engine right in the search box of the start page."
+        },
+        {
+          "type": "new",
+          "text": "Notifications page: add any website, and it notifies you also while Astra is closed. Open it with the bell on the start page. WhatsApp offers it by itself."
+        },
+        {
+          "type": "improved",
+          "text": "A click on a notification opens the website's own app if you made one, or else a tab."
+        },
+        {
+          "type": "new",
+          "text": "English everywhere: Astra itself is in English, and websites are asked for English, also Google and YouTube."
+        },
+        {
+          "type": "improved",
+          "text": "Tabs and the address bar are larger and have more space."
+        }
+      ]
+    },
+    {
+      "version": "2.1.0",
+      "date": "2026-12-23",
+      "changes": [
+        {
+          "type": "new",
+          "text": "MeshDrop, Inkwell PDF and Draco are built in. You do not need to install them."
+        },
+        {
+          "type": "new",
+          "text": "These three follow your own folders in Documents: change an extension there, restart Astra, and it uses the new version."
+        },
+        {
+          "type": "new",
+          "text": "Draco downloads and saving PDFs with Inkwell work with their programs on this computer without extra setup."
+        }
+      ]
+    },
+    {
+      "version": "2.0.0",
+      "date": "2026-12-23",
+      "changes": [
+        {
+          "type": "new",
+          "text": "Astra now runs on Chromium instead of Gecko. Pages load and react much faster, and more websites work as intended."
+        },
+        {
+          "type": "new",
+          "text": "A new Shields panel shows what was blocked on the page and has a big switch for the website. Under it are aggressive blocking, scripts, pop-ups and more."
+        },
+        {
+          "type": "new",
+          "text": "Ads and trackers are blocked by uBlock Origin, on YouTube too. You can pick an element on a page and block it."
+        },
+        {
+          "type": "new",
+          "text": "Websites as apps: add a website, such as WhatsApp, to your app list from the Shields panel. It opens in its own window."
+        },
+        {
+          "type": "new",
+          "text": "Website notifications while Astra is closed: turn them on for a website in the Shields panel. A small helper of about 3 MB waits for them."
+        },
+        {
+          "type": "improved",
+          "text": "Memory that the whole browser has not used for a while is compressed all the time, not only that of idle tabs."
+        },
+        {
+          "type": "removed",
+          "text": "The Memory saver page is gone, because compression now works by itself."
+        },
+        {
+          "type": "removed",
+          "text": "Bookmarks, passwords and open tabs of Astra 1 are not taken over. The old files stay in the .astra folder in your home folder."
+        }
+      ]
+    },
+    {
+      "version": "1.1.1",
+      "date": "2026-12-23",
+      "changes": [
+        {
+          "type": "new",
+          "text": "Videos continue where you left them when the browser or a tab opens again, on YouTube and most other sites."
+        },
+        {
+          "type": "new",
+          "text": "Alt+P pops the video out into a small window (picture-in-picture)."
+        },
+        {
+          "type": "improved",
+          "text": "The pop-out button also appears when a part of the video is out of view, and on shorter videos."
+        },
+        {
+          "type": "improved",
+          "text": "The browser window opens faster."
+        }
+      ]
+    },
+    {
+      "version": "1.1.0",
+      "date": "2026-12-23",
+      "changes": [
+        {
+          "type": "new",
+          "text": "Ads and trackers are blocked on all sites, with the same engine and public lists that Brave uses. Empty ad boxes are hidden."
+        },
+        {
+          "type": "new",
+          "text": "YouTube videos play without ads."
+        },
+        {
+          "type": "new",
+          "text": "The shield button in the toolbar turns blocking or the dark look on and off for the site you are on, and shows how much was blocked."
+        },
+        {
+          "type": "new",
+          "text": "Dark pages: sites without a dark look of their own can be shown dark, everywhere or one by one."
+        },
+        {
+          "type": "new",
+          "text": "The block lists update themselves every 4 days. You can turn that off on the Shields page in the menu."
+        },
+        {
+          "type": "improved",
+          "text": "Your windows and tabs open again when you start the browser, at the place where you left them. You can change this in Settings."
+        }
+      ]
+    },
+    {
+      "version": "1.0.0",
+      "date": "2026-12-23",
+      "changes": [
+        {
+          "type": "new",
+          "text": "Tabs you have not used for a while are compressed in memory. They open again without reloading. This needs compressed swap (zram) on your system."
+        },
+        {
+          "type": "new",
+          "text": "Tabs left alone for longer are unloaded to free their memory. They reload when you go back to them."
+        },
+        {
+          "type": "new",
+          "text": "The Memory saver page shows what each tab uses. You can compress or unload tabs there, change the idle times and set a memory budget."
+        },
+        {
+          "type": "new",
+          "text": "The What’s new page opens once after an update. You can also find it in the menu."
+        },
+        {
+          "type": "improved",
+          "text": "The tab strip is shorter, with an indigo accent in light mode and teal in dark mode. Compressed and unloaded tabs look dimmed."
+        },
+        {
+          "type": "removed",
+          "text": "Usage data, remote studies, sponsored content, recommendations and AI features are turned off or left out."
+        },
+        {
+          "type": "removed",
+          "text": "Warnings about phishing sites, malware and dangerous downloads are not included. Firefox gets them from a Google service that this browser has no access to."
+        }
+      ]
+    }
+  ]
+}

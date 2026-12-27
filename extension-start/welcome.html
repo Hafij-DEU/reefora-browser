@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width">
+    <title>Get to know Reefora</title>
+    <link rel="icon" href="icons/48.png">
+    <link rel="stylesheet" href="newtab.css">
+    <link rel="stylesheet" href="welcome.css">
+    <script src="defaults.js" defer></script>
+    <script type="module" src="welcome.js"></script>
+  </head>
+  <body class="welcome">
+    <article aria-live="polite">
+      <nav aria-label="Steps"><ol id="steps"></ol><button id="skip">Skip the introduction</button></nav>
+      <div id="pages">
+        <section data-name="Welcome">
+          <img src="icons/128.png" alt="" width="84" height="84">
+          <h1>Welcome to Reefora</h1>
+          <p class="lead">A fast browser that keeps your accounts apart, your websites in English and your memory free. In two minutes you know what it can do, and it is set up your way.</p>
+          <ul class="tiles3">
+            <li><b>Containers</b>Several accounts of one website, side by side</li>
+            <li><b>Own windows</b>One for work, one for study, with a password if you like</li>
+            <li><b>Private tabs</b>Next to your other tabs, and gone when closed</li>
+            <li><b>No ads</b>Ads and trackers are blocked from the start</li>
+            <li><b>In English</b>Websites open in English, or are translated</li>
+            <li><b>Low memory</b>Unused memory is packed, and tabs can sleep</li>
+          </ul>
+        </section>
+        <section data-name="Look">
+          <h1>Make it yours</h1>
+          <h2>Background of a new tab</h2>
+          <div id="pictures" role="radiogroup" aria-label="Background"></div>
+          <label class="check"><input id="dark" type="checkbox"> Dark websites, also those that have no dark design</label>
+          <label class="check"><input id="suggest" type="checkbox"> Suggest websites I visit often in a new tab</label>
+          <button class="link" data-open="chrome://settings/appearance">Colour of the browser, light or dark ↗</button>
+        </section>
+        <section data-name="Search">
+          <h1>Search and language</h1>
+          <h2>Search box of a new tab</h2>
+          <div id="engineList" role="radiogroup" aria-label="Search engine"></div>
+          <button class="link" data-open="chrome://settings/search">Search engine of the address bar ↗</button>
+          <p class="info"><b>Always in English.</b> Google is always in English. Other websites open their English version when they have one. If not, Reefora offers to translate, and sends the text of that page to Google Translate only after you agree. Right-click a page to go back to the original.</p>
+        </section>
+        <section data-name="Containers">
+          <h1>Containers: one website, several accounts</h1>
+          <div class="demo" aria-hidden="true"><i style="--c:#5677f4">Gmail</i><i style="--c:#d93025">Gmail</i><i style="--c:#a142f4">Instagram</i><i style="--c:#188038">School</i></div>
+          <p>Each container has its own sign-ins, and its colour is around the tab. Switch at the bottom right of a new tab: what you open from there is in that container.</p>
+          <label>Reefora starts with <select id="cStart" disabled></select></label>
+          <label>Links from other apps open in <select id="cLinks" disabled></select></label>
+          <button class="link" data-open="chrome://settings/?search=containers">Names, colours and new containers ↗</button>
+        </section>
+        <section data-name="Windows">
+          <h1>A window for each part of life</h1>
+          <p>Work, School or Personal can have a window of its own, which comes back with its tabs. Choose “in its own window” with the container button of a new tab. Default shows everything together.</p>
+          <label class="check"><input id="askStart" type="checkbox" disabled> Ask which one to open when Reefora starts</label>
+          <p class="info"><b>PIN or password.</b> A container can have one. After each start its tabs stay locked until you enter it. Set it in a new tab: container button, Settings. It does not encrypt files.</p>
+        </section>
+        <section data-name="Private">
+          <h1>Private, in two ways</h1>
+          <div class="cards">
+            <div><h2>Private tab</h2><p>A tab among your others, signed out of everything. Its sign-ins are deleted, and it does not come back when you reopen Reefora. The first time, the browser asks if Reefora may also take it out of the history.</p><p class="small">Bottom left of a new tab</p></div>
+            <div><h2>Private window</h2><p>A window of its own, like in other browsers.</p><p class="small"><kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>N</kbd></p></div>
+          </div>
+          <p class="info">Neither hides you from websites, your internet provider or your workplace. Downloads and bookmarks stay.</p>
+        </section>
+        <section data-name="Every day">
+          <h1>Handy every day</h1>
+          <ul class="tiles3">
+            <li><b>Shield</b>The icon next to the address: ads, trackers and dark mode for the website</li>
+            <li><b>Calls and messages</b>Websites such as WhatsApp can notify you while Reefora is closed</li>
+            <li><b>Website as an app</b>With its own window and icon, from the shield</li>
+            <li><b>Save a website</b>Right-click a page: bookmarks bar, new tab or both</li>
+            <li><b>Videos</b>Go on where you stopped, large in the window, or in a small one on top</li>
+            <li><b>Passwords</b>Saved on this computer only</li>
+          </ul>
+          <button class="link" id="notify">Websites that may notify me ↗</button>
+          <label class="check"><input id="lowMemory" type="checkbox" disabled> Low memory mode: about 10% less memory, pages appear a little slower</label>
+        </section>
+        <section data-name="Ready">
+          <h1>Ready</h1>
+          <p class="lead">Two last things, if you like:</p>
+          <button class="action" data-open="chrome://settings/importData">Bring bookmarks and passwords from another browser</button>
+          <button class="action" data-open="chrome://settings/defaultBrowser">Make Reefora the default browser</button>
+          <p class="small">You find this introduction again in a new tab, under “Customize this page”.</p>
+        </section>
+      </div>
+      <footer><button id="back">Back</button><span id="count"></span><button id="next" class="primary">Next</button></footer>
+    </article>
+  </body>
+</html>

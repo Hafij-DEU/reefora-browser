@@ -1,0 +1,12 @@
+/* Shown inverted, except pictures and videos. dark.js marks pages that are dark
+   by themselves, background.js those that were turned off while open. */
+html:not([data-astra-light], [data-astra-off]) {
+  background-color: #fff !important;
+  filter: invert(0.9) hue-rotate(180deg) !important;
+}
+html:not([data-astra-light], [data-astra-off]) :is(img, video, canvas, picture > img, embed, object, iframe, [style*="background-image"], svg image) {
+  filter: invert(1) hue-rotate(180deg) !important;
+}
+html:not([data-astra-light], [data-astra-off]) [style*="background-image"] :is(img, video, canvas) {
+  filter: none !important;
+}

@@ -1,0 +1,53 @@
+<section id="astra" hidden>
+    <header>
+        <div>
+            <strong id="astraState"></strong>
+            <span id="astraHost"></span>
+        </div>
+        <input id="astraPower" type="checkbox" class="switch big" aria-label="Shields for this site">
+    </header>
+    <div id="astraCount">
+        <output id="astraBlocked">0</output>
+        <span>Trackers, ads and more blocked</span>
+    </div>
+    <p id="astraHint">If this site seems broken, try Shields down.</p>
+    <p id="astraMessage" role="status" hidden></p>
+    <details id="astraAdvanced">
+        <summary>Advanced controls</summary>
+        <label>Trackers and ads
+            <select id="astraMode">
+                <option value="standard">Standard</option>
+                <option value="aggressive">Aggressive</option>
+            </select>
+        </label>
+        <p class="note">Aggressive also blocks all scripts and frames from other websites. Some sites stop working.</p>
+        <label>Hide empty ad boxes<input type="checkbox" class="switch" data-switch="no-cosmetic-filtering" data-state="noCosmeticFiltering" data-inverted></label>
+        <label>Block all pop-ups<input type="checkbox" class="switch" data-switch="no-popups" data-state="noPopups"></label>
+        <label>Block scripts<input type="checkbox" class="switch" data-switch="no-scripting" data-state="noScripting"></label>
+        <label>Block fonts from other sites<input type="checkbox" class="switch" data-switch="no-remote-fonts" data-state="noRemoteFonts"></label>
+        <label>Block large media<input type="checkbox" class="switch" data-switch="no-large-media" data-state="noLargeMedia"></label>
+        <details id="astraDomains"><summary>Blocked on this page</summary><ul></ul></details>
+        <div class="buttons">
+            <button id="astraPick" type="button">Block an element</button>
+            <button id="astraZap" type="button">Remove it once</button>
+            <button id="astraLists" type="button">Filter lists</button>
+            <button id="astraExpert" type="button">Expert view</button>
+        </div>
+    </details>
+    <div id="astraSave" class="group">
+        <strong>Save this website</strong>
+        <label>Bookmarks bar<input id="astraSaveBookmarks" type="checkbox" class="switch"></label>
+        <label>Start page<input id="astraSaveStart" type="checkbox" class="switch"></label>
+    </div>
+    <div id="astraPage">
+        <label>Dark page<input id="astraDark" type="checkbox" class="switch"></label>
+        <label>Dark on all sites<input id="astraDarkAll" type="checkbox" class="switch"></label>
+        <label id="astraAppRow">Show as an app in the app list<input id="astraApp" type="checkbox" class="switch"></label>
+        <label id="astraNotifyRow">Notify me while Reefora is closed<input id="astraNotify" type="checkbox" class="switch"></label>
+    </div>
+    <footer>
+        <span>Blocked in total: <output id="astraTotal">0</output></span>
+        <button id="astraNotifications" type="button">Notifications</button>
+        <button id="astraNews" type="button">What’s new</button>
+    </footer>
+</section>

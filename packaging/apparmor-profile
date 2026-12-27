@@ -1,0 +1,14 @@
+# This profile allows everything and only exists to give the application a
+# name instead of having the label "unconfined". Ubuntu blocks unprivileged
+# user namespaces for unlabelled programs, and the browser needs them for its
+# own sandbox around web pages.
+
+abi <abi/4.0>,
+include <tunables/global>
+
+profile astra-browser /usr/lib/astra-browser/astra-browser flags=(unconfined) {
+  userns,
+
+  # Site-specific additions and overrides. See local/README for details.
+  include if exists <local/astra-browser>
+}

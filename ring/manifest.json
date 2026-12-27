@@ -1,0 +1,35 @@
+{
+  "manifest_version": 3,
+  "name": "Reefora WhatsApp calls",
+  "version": "1.0.0",
+  "description": "Hands WhatsApp's notifications to Reefora's service.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAnqylBkAOvU6LLNZUV4pmw1ju2kvVuPuhKcSqVv0gtqUUxeMGiHtVVCDgRuKX1W2XBmPvDaxxT3QkTZin9jbjlO7S1X349CcWvOkmNd1idbi6nidiEzECCA3FUmbwZcD7vU3h5pqNal3lb9ZkxvCz+VlyG93JlhfnFmNjiLdRFLZ7OzrRV6WSFOVDhT+IzMLv5sOrPZD1rMQ9eEaSSL3n2fCApaYFmmGWCvq5HYMZI6F1hwcnC4n24foVgjkmzYhIL+qedBrC+r4L/4DCOmJguAAlpJ5o90mo3pJtlgcOEWDPaVCCMVPJ0MsDuVkwKIOrzLGcdFbOdhbU9dbu0loMvQIDAQAB",
+  "permissions": [
+    "nativeMessaging"
+  ],
+  "background": {
+    "service_worker": "worker.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://web.whatsapp.com/*"
+      ],
+      "js": [
+        "page.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://web.whatsapp.com/*"
+      ],
+      "js": [
+        "card.js",
+        "bridge.js"
+      ],
+      "run_at": "document_start"
+    }
+  ]
+}

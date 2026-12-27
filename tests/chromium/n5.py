@@ -1,0 +1,21 @@
+"""The introduction: comes after the browser's first questions, and sets things."""
+N=7; exec(open("pre.py").read())
+try:
+    b.start("about:blank"); time.sleep(8); b.act("key:escape")
+    ok("waits for the first questions",not any("welcome.html" in t["url"] for t in b.targets()))
+    s=b.find("setup"); urllib.request.urlopen(f"http://127.0.0.1:{b.port}/json/close/{s['id']}"); time.sleep(3)
+    w=b.find("welcome.html",4); ok("then opens",bool(w)); time.sleep(1.5)
+    err=b.js(w,"[...document.querySelectorAll('#pages section')].length+'|'+document.querySelectorAll('#steps button').length"); ok("8 steps",err=="8|8",err); b.shot("w1")
+    b.js(w,"next.click()"); time.sleep(.6); b.js(w,"[...pictures.children].find(p=>p.ariaLabel=='aurora').click();dark.click()"); time.sleep(1); b.shot("w2")
+    b.js(w,"next.click();[...engineList.children].find(p=>p.textContent=='DuckDuckGo').click()"); time.sleep(.8); b.shot("w3")
+    b.js(w,"next.click();cStart.value=[...cStart.options].find(o=>o.text=='Work').value;cStart.dispatchEvent(new Event('change'))"); time.sleep(1.5); b.shot("w4")
+    r=json.loads((b.d/"profile/astra-containers.json").read_text()); ok("container saved",len(r["start"])>9,r)
+    for i in range(5,9): b.js(w,"next.click()"); time.sleep(.6); b.shot(f"w{i}")
+    r=X("return JSON.stringify([(await chrome.storage.local.get('dark')).dark])"); ok("dark websites saved",'"all":true' in r,r)
+    b.js(w,"next.click()"); time.sleep(2.5); t=b.find("newtab",3); r=b.js(t,"document.body.style.backgroundImage+engine.title"); ok("new tab has the choices","aurora" in r and "DuckDuckGo" in r,r); b.shot("w9")
+    b.quit(); time.sleep(1); b.start(); time.sleep(6); ok("not again after a restart",not any("welcome.html" in t["url"] for t in b.targets()))
+finally: b.end()
+from PIL import Image
+im=[Image.open(H/f"results/w{i}.png").convert("RGB").resize((820,461)) for i in range(1,9)]; o=Image.new("RGB",(1640,461*4))
+for i,x in enumerate(im): o.paste(x,(820*(i%2),461*(i//2)))
+o.save(H/"results/w.png")

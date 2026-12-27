@@ -1,0 +1,95 @@
+#!/usr/bin/python3 -I
+# SPDX-License-Identifier: GPL-3.0-only
+"""The window that asks which container to open, before the browser starts.
+
+usage: astra-profiles FILE    the list that the built-in extension keeps
+
+Prints the ID, or "none". Exit status 1: the user closed the window."""
+
+import json
+import re
+import sys
+
+try:
+    import gi
+
+    gi.require_version("Gtk", "4.0")
+    gi.require_version("Adw", "1")
+    from gi.repository import Adw, Gdk, Gio, GLib, Gtk
+except (ImportError, ValueError) as e:
+    print(f"astra-profiles: {e}", file=sys.stderr)
+    sys.exit(2)
+
+CSS = """
+.profile { padding: 18px 10px 14px; border-radius: 20px; }
+.face { min-width: 76px; min-height: 76px; border-radius: 38px; color: white; font-size: 30px; font-weight: 700; }
+"""
+
+
+class App(Adw.Application):
+    answer = None
+
+    def __init__(self, profiles):
+        # A link must not get lost in a window that is already there.
+        super().__init__(application_id="io.github.astrabrowser.Profiles", flags=Gio.ApplicationFlags.NON_UNIQUE)
+        self.profiles = profiles
+
+    def do_activate(self):
+        css = Gtk.CssProvider()
+        css.load_from_string(CSS + "".join(f".c{i} {{ background: {p['color']}; }}\n" for i, p in enumerate(self.profiles)))
+        Gtk.StyleContext.add_provider_for_display(Gdk.Display.get_default(), css, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
+        window = Adw.ApplicationWindow(application=self, title="Reefora", default_width=680, default_height=470)
+        view = Adw.ToolbarView()
+        header = Adw.HeaderBar()
+        header.set_title_widget(Gtk.Label())
+        view.add_top_bar(header)
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=26, margin_start=24, margin_end=24, margin_bottom=22)
+        view.set_content(box)
+        window.set_content(view)
+        box.append(Gtk.Label(label="Which profile do you want to open?", css_classes=["title-1"], wrap=True, justify=Gtk.Justification.CENTER))
+        scroll = Gtk.ScrolledWindow(vexpand=True, hscrollbar_policy=Gtk.PolicyType.NEVER)
+        flow = Gtk.FlowBox(selection_mode=Gtk.SelectionMode.NONE, homogeneous=True, max_children_per_line=4, min_children_per_line=2,
+                           halign=Gtk.Align.CENTER, valign=Gtk.Align.CENTER, column_spacing=10, row_spacing=10)
+        scroll.set_child(flow)
+        box.append(scroll)
+        for i, p in enumerate(self.profiles):
+            card = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10)
+            card.append(Gtk.Label(label=p["name"][:1].upper(), css_classes=["face", f"c{i}"], halign=Gtk.Align.CENTER))
+            card.append(Gtk.Label(label=p["name"], ellipsize=3, max_width_chars=12, css_classes=["heading"]))
+            note = Gtk.Label(label="Locked" if p["locked"] else "All together" if p["id"] == "none" else "", css_classes=["dim-label", "caption"])
+            card.append(note)
+            button = Gtk.Button(child=card, css_classes=["flat", "profile"], width_request=136)
+            button.connect("clicked", self.pick, window, p["id"])
+            flow.append(button)
+            button.get_parent().set_focusable(False)
+            if i == 0:
+                window.set_focus(button)
+        box.append(Gtk.Label(label="Turn this off in a new tab: container button, Settings.", css_classes=["dim-label", "caption"]))
+        keys = Gtk.EventControllerKey()
+        keys.connect("key-pressed", lambda _c, key, *_: key == Gdk.KEY_Escape and (window.close() or True))
+        window.add_controller(keys)
+        window.present()
+
+    def pick(self, _button, window, chosen):
+        self.answer = chosen
+        window.close()
+
+
+def main():
+    with open(sys.argv[1], encoding="utf-8") as f:
+        data = json.load(f)
+    if not data["ask"] or not Gtk.init_check():
+        return 2
+    profiles = [{"id": "none", "name": "Default", "color": "#4b58d8", "locked": False}]
+    for p in data["list"]:
+        if re.fullmatch(r"[\w-]{1,60}", p["id"]) and re.fullmatch(r"#[0-9a-f]{6}", p["color"]) and p["name"]:
+            profiles.append(p)
+    GLib.set_prgname("astra-browser")
+    app = App(profiles)
+    app.run([])
+    if app.answer:
+        print(app.answer)
+    return 0 if app.answer else 1
+
+
+sys.exit(main())

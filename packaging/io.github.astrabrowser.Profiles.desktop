@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Reefora Browser
+Comment=Asks which profile to open
+Exec=/usr/bin/astra-browser
+Icon=astra-browser
+NoDisplay=true

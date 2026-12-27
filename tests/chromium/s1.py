@@ -1,0 +1,18 @@
+exec(open("pwbase.py").read().replace("Browser(6)","Browser(5)").replace("9565","9575"))
+W="new Promise(r=>setTimeout(r,500)).then(()=>"
+try:
+    b.start("about:blank"); time.sleep(8); tidy(); n=b.new("chrome://newtab/"); time.sleep(2)
+    ok("engines listed",b.js(n,"document.getElementById('engine').click();document.querySelectorAll('#engines button').length")==9); b.shot("s-menu")
+    b.js(n,"[...document.querySelectorAll('#engines button')].find(x=>/DuckDuckGo/.test(x.textContent)).click()"); time.sleep(.5)
+    ok("engine chosen",b.js(n,"document.getElementById('query').placeholder")=="Search with DuckDuckGo")
+    b.js(n,"document.querySelector('.add').click();siteUrl.value='127.0.0.1:9575/long.html';siteName.value='Long';editor.querySelector('.primary').click()"); time.sleep(.6)
+    ok("site added",b.js(n,"[...document.querySelectorAll('#sites .name')].map(x=>x.textContent)")==["YouTube","WhatsApp","Gmail","GitHub","Wikipedia","Long","Add a site"])
+    b.js(n,"document.querySelector('.add').click();siteUrl.value='javascript:alert(1)';editor.querySelector('.primary').click()"); time.sleep(.3)
+    ok("bad address refused",b.js(n,"siteError.textContent")=="This is not a web address."); b.js(n,"editor.close();document.querySelector('[aria-label=\"Remove Gmail\"]').click()"); time.sleep(.3)
+    b.js(n,"customize.click()"); time.sleep(.5); b.shot("s-set"); b.js(n,"document.querySelectorAll('#pictures button')[1].click();settings.close()"); time.sleep(.8)
+    m=b.new("chrome://newtab/"); time.sleep(2); b.shot("s-new")
+    ok("all kept in a new tab",b.js(m,"[document.getElementById('query').placeholder,document.querySelectorAll('#sites .tile').length,/aurora/.test(document.body.style.backgroundImage)]")==["Search with DuckDuckGo",6,True])
+    b.js(m,"query.value='low ram';go.click()"); time.sleep(2.5); u=[x["url"] for x in b.targets() if "duckduckgo.com" in x["url"]]; ok("searches there",any("low" in x and "ram" in x for x in u),u)
+    n=b.new("chrome://newtab/"); time.sleep(1.5); b.js(n,"query.value='127.0.0.1:9575/long.html';go.click()"); time.sleep(1.5); ok("address opens directly",b.find(":9575/long",2) is not None)
+    n=b.new("chrome://newtab/"); time.sleep(1.5); b.js(n,"document.getElementById('engine').click();document.querySelector('#engines button').click()"); time.sleep(.4); b.js(n,"query.value='low ram two';go.click()"); time.sleep(2.5); print("default engine went to:",[x["url"][:70] for x in b.targets() if "two" in x["url"]])
+finally: b.end()
