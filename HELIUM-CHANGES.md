@@ -51,4 +51,4 @@ not wait for them.
 
 | Date | Helium | Reefora | Repaired |
 | --- | --- | --- | --- |
-| 2026-12-27 | 0.23.4.1 (Chromium 159) | 2.8.2 | First record |
+| 2026-12-27 | 0.23.4.1 (Chromium 159) | 2.8.3 | First record |

@@ -1,7 +1,7 @@
 #!/bin/bash
 # SPDX-License-Identifier: GPL-3.0-only
 #
-# Makes dist/astra-browser_<version>_amd64.deb out of a Helium release. The
+# Makes dist/reefora-browser_<version>_amd64.deb out of a Helium release. The
 # version is the first entry of extension/changelog.json.
 #
 # usage: build-deb.sh HELIUM_DIR [OUT_DIR]
@@ -16,6 +16,9 @@ helium=$1
 out=${2:-$project/dist}
 homepage=${ASTRA_HOMEPAGE:-}
 maintainer=${ASTRA_MAINTAINER:-Reefora Browser project <astra-browser@localhost>}
+# The name of the package. Programs, folders and the profile keep the first
+# name, so that an update finds what is there.
+package=reefora-browser
 app=astra-browser
 libdir=usr/lib/$app
 
@@ -60,16 +63,16 @@ d}" -e "s|@HOMEPAGE@|${homepage:+<url type=\"homepage\">$homepage</url>}|;/^ *\$
   "$here/io.github.astrabrowser.metainfo.xml.in" >"$root/usr/share/metainfo/io.github.astrabrowser.metainfo.xml"
 gzip -9nc "$here/$app.1" >"$root/usr/share/man/man1/$app.1.gz"
 
-doc=$root/usr/share/doc/$app
+doc=$root/usr/share/doc/$package
 install -d "$doc"
 sed -e "s/@HELIUM@/$upstream/g" -e "s/@VERSION@/$version/g" "$here/copyright.in" >"$doc/copyright"
 python3 -B "$project/scripts/changelog.py" "$changelog" debian "$maintainer" | gzip -9nc >"$doc/changelog.gz"
 
 # Our side of the source code, as promised in the copyright file. The key only
 # proves that the extension is ours, so it stays here.
-tar -C "$project" --transform "s,^,$app-$version-source/," \
+tar -C "$project" --transform "s,^,$package-$version-source/," \
   --exclude=__pycache__ --exclude=target --exclude='*.pem' --owner=0 --group=0 --numeric-owner --sort=name \
-  --mode='u=rwX,go=rX' -cJf "$doc/$app-$version-source.tar.xz" \
+  --mode='u=rwX,go=rX' -cJf "$doc/$package-$version-source.tar.xz" \
   README.md LICENSE branding extension extension-start ring memory-helper notify-helper packaging shields \
   scripts/backgrounds.py scripts/build.py scripts/changelog.py scripts/pak.py scripts/shield-icons.py tests/notify_check.py
 
@@ -86,7 +89,7 @@ mapfile -d '' elves < <(
 for i in "${!elves[@]}"; do case ${elves[i]} in *libqt?_shim.so) unset "elves[i]" ;; esac; done
 [ "${#elves[@]}" -gt 0 ] || die "no programs in the package"
 mkdir "$work/debian"
-printf 'Source: %s\n\nPackage: %s\nArchitecture: amd64\n' $app $app >"$work/debian/control"
+printf 'Source: %s\n\nPackage: %s\nArchitecture: amd64\n' $package $package >"$work/debian/control"
 (cd "$work" && dpkg-shlibdeps -O --ignore-missing-info "-l$root/$libdir" "${elves[@]}" >substvars 2>shlibdeps.log) ||
   { cat "$work/shlibdeps.log" >&2; die "dpkg-shlibdeps failed"; }
 shlibs=$(sed -n 's/^shlibs:Depends=//p' "$work/substvars")
@@ -99,7 +102,7 @@ install -m755 "$here/postinst" "$here/prerm" "$root/DEBIAN/"
 echo "/etc/apparmor.d/$app" >"$root/DEBIAN/conffiles"
 (cd "$root" && find etc usr -type f -print0 | sort -z | xargs -0 md5sum) >"$root/DEBIAN/md5sums"
 cat >"$root/DEBIAN/control" <<CONTROL
-Package: $app
+Package: $package
 Version: $version
 Architecture: amd64
 Maintainer: $maintainer
@@ -107,7 +110,9 @@ Installed-Size: $(du -k --apparent-size -s "$root" | cut -f1)
 Depends: $shlibs, fonts-liberation, xdg-utils, python3-gi, gir1.2-gtk-4.0, gir1.2-adw-1
 Recommends: systemd (>= 247), libgl1, libvulkan1
 Breaks: apparmor (<< 4.0~)
-Provides: www-browser, gnome-www-browser
+Conflicts: astra-browser
+Replaces: astra-browser
+Provides: astra-browser (= $version), www-browser, gnome-www-browser
 Section: web
 Priority: optional${homepage:+
 Homepage: $homepage}
@@ -129,7 +134,7 @@ if command -v appstreamcli >/dev/null; then
     echo "build-deb: AppStream remarks above" >&2
 fi
 
-deb=${app}_${version}_amd64.deb
+deb=${package}_${version}_amd64.deb
 dpkg-deb --root-owner-group -Zxz -b "$root" "$work/$deb" >/dev/null
 mkdir -p "$out"
 cp "$work/$deb" "$out/$deb.part"

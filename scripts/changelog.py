@@ -58,7 +58,7 @@ def debian(releases, maintainer):
     out = []
     for r in releases:
         day = datetime.datetime.fromisoformat(r["date"] + "T12:00:00+00:00")
-        out.append(f"astra-browser ({r['version']}) stable; urgency=medium\n")
+        out.append(f"reefora-browser ({r['version']}) stable; urgency=medium\n")
         out += [f"  * {line(c)}" for c in r["changes"]]
         out.append(f"\n -- {maintainer}  {email.utils.format_datetime(day)}\n")
     return "\n".join(out)

@@ -13,12 +13,20 @@ OPEN="const o=indexedDB.open('a',1);o.onupgradeneeded=()=>o.result.createObjectS
 SAVE="(()=>{document.cookie='a=c;max-age=99999';localStorage.a='l';"+OPEN+"{const t=o.result.transaction('s','readwrite');t.objectStore('s').put('d',1);t.oncomplete=()=>window.r='saved'}})()"
 READ="(()=>{"+OPEN+"{const g=o.result.transaction('s').objectStore('s').get(1);g.onsuccess=()=>window.r=[document.cookie.split('=')[1],localStorage.a,g.result].join(' ')}})()"
 TEXT="(function f(n){let s='';for(const e of n.querySelectorAll('*')){if(e.shadowRoot)s+=f(e.shadowRoot);if(!['STYLE','SCRIPT'].includes(e.tagName))for(const c of e.childNodes)if(c.nodeType==3)s+=c.data+' '}return s})(document)"
-def data(code): p=b.new(U); time.sleep(3); b.js(p,code); time.sleep(2); return b.js(p,"window.r")
+def data(code):
+    p=b.new(U); end=time.time()+25
+    while time.time()<end and b.js(p,"document.title+document.readyState")!="tcomplete": time.sleep(.5)
+    b.js(p,code)
+    while time.time()<end:
+        r=b.js(p,"window.r||''")
+        if isinstance(r,str) and r: return r
+        time.sleep(.5)
+    return b.js(p,"location.href+' '+document.readyState+' '+window.r")
 try:
-    b.env["ASTRA_LIB"]="/usr/lib/astra-browser"; LAUNCHER="/usr/bin/astra-browser"; b.start("about:blank"); time.sleep(8); ok("sign-in made in the installed version",data(SAVE)=="saved"); time.sleep(3); b.quit(); time.sleep(1)
+    b.env["ASTRA_LIB"]="/usr/lib/astra-browser"; LAUNCHER="/usr/bin/astra-browser"; b.start("about:blank"); time.sleep(8); r=data(SAVE); ok("sign-in made in the installed version",r=="saved",r); time.sleep(3); b.quit(); time.sleep(1)
     b.env["ASTRA_LIB"]=str(T); LAUNCHER=str(H/"t23/usr/bin/astra-browser"); b.start("about:blank"); w=b.find("whatsnew",20); time.sleep(2); x=str(b.js(w,"document.body.innerText")) if w else ""
-    ok("What's new opens with the new name","2.8.1" in x and "What’s new in Reefora Browser" in x,x[:90].replace("\n"," ")); b.shot("k0")
-    e=next((t for t in b.targets() if "whatsnew" in t["url"]),None); m=b.js(e,"chrome.runtime.getManifest().version+' '+chrome.runtime.getManifest().permissions.includes('contextMenus')") if e else None; ok("built-in extension updated and still on",m=="2.8.1 true",m)
+    ok("What's new opens with the new name","2.8.3" in x and "What’s new in Reefora Browser" in x,x[:90].replace("\n"," ")); b.shot("k0")
+    e=next((t for t in b.targets() if "whatsnew" in t["url"]),None); m=b.js(e,"chrome.runtime.getManifest().version+' '+chrome.runtime.getManifest().permissions.includes('contextMenus')") if e else None; ok("built-in extension updated and still on",m=="2.8.3 true",m)
     ok("bookmarks bar on after the update",json.loads((b.d/"profile/Default/Preferences").read_text())["bookmark_bar"]["show_on_all_tabs"])
     r=data(READ); ok("sign-in kept: cookie, local storage, database",r=="c l d",r)
     for u in ("chrome://settings/help","chrome://password-manager/settings","chrome://extensions"):

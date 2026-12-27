@@ -14,7 +14,7 @@ Comment:
  .
  Source code. The source of our changes and additions, with the scripts that
  make this package out of the Helium release, is installed with it in
- /usr/share/doc/astra-browser/astra-browser-@VERSION@-source.tar.xz
+ /usr/share/doc/reefora-browser/reefora-browser-@VERSION@-source.tar.xz
  The source of Helium is at https://github.com/imputnet/helium and
  https://github.com/imputnet/helium-linux (tag @HELIUM@), that of uBlock Origin
  at https://github.com/gorhill/uBlock and https://github.com/imputnet/uBlock.

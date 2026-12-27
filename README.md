@@ -21,7 +21,7 @@ Ubuntu or Debian, 64-bit (x86_64). Download the `.deb` of the
 [latest release](https://github.com/Hafij-DEU/reefora-browser/releases/latest), then:
 
 ```bash
-sudo apt install ./astra-browser_*_amd64.deb
+sudo apt install ./reefora-browser_*_amd64.deb
 ```
 
 Reefora does not update its engine by itself. Install new releases, they bring the
