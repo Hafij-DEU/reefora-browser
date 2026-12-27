@@ -4,6 +4,30 @@ A desktop web browser for Linux that is fast and uses less memory. It is made
 out of a [Helium](https://github.com/imputnet/helium-linux) release, which is
 based on Chromium and includes uBlock Origin.
 
+<img src="docs/screenshots/start-page.webp" alt="The start page of Reefora Browser" width="860">
+
+Containers are its special feature. Each one keeps its own sign-ins, so you can use several accounts of the same website side by side, for example a private and a work mailbox. A container can have its own colour, its own window, and a PIN or password. The password locks its tabs. It does not encrypt files.
+
+Ads and trackers are blocked from the start with uBlock Origin. Pages can be darkened or translated in place, and private tabs open next to your normal ones and forget everything when you close them.
+
+Websites can be added as apps with an entry in the app menu, and they can notify you even when the browser is closed. Videos continue where you stopped, and where possible the graphics chip plays them, which saves power.
+
+## Features
+
+- **Containers**: Several accounts of one website side by side, each with its own window, colour and PIN.
+- **Private tabs**: Open one next to your normal tabs. Its sign-ins are deleted when you close it.
+- **Ad and tracker blocking**: uBlock Origin is included, with its own Shields panel.
+- **Sleeping tabs**: Unused tabs give their memory back.
+- **Low memory mode**: Uses about 10% less memory, and pages appear a little slower.
+- **Notifications while closed**: Website notifications arrive even when the browser is not running.
+- **Websites as apps**: Open a website in its own window from the app menu.
+- **Page translation**: Translate a page in place.
+- **Dark pages**: Darken bright websites.
+- **Video resume**: Continues a video where you stopped.
+- **Your own start page**: With backgrounds to choose from.
+
+## What is in this repository
+
 | Folder | What it is |
 | --- | --- |
 | `extension/` | The built-in Reefora extension: dark pages, video resume, Alt+P, website apps and notifications, What's new. `changelog.json` is the only place where releases are described. |
